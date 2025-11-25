@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Mahasiswa</title>
+    <meta charset="utf-8">
+    <style>
+        body { font-family: Arial; margin: 50px; background-color: #f2f2f2; }
+        form {
+            background: white;
+            padding: 20px;
+            width: 400px;
+            margin: auto;
+            border-radius: 8px;
+            box-shadow: 0 0 10px #ccc;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+        button {
+            background-color: #2196F3;
+            color: white;
+            padding: 10px;
+            margin-top: 20px;
+            border: none;
+            width: 100%;
+            cursor: pointer;
+        }
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #4CAF50;
+        }
+    </style>
+</head>
+<body>
+    <h2 align="center">Edit Data Mahasiswa</h2>
+    <form method="POST" action="{{ url_for('update', id=data[0]) }}">
+        <label>Nama:</label>
+        <input type="text" name="nama" value="{{ data[1] }}" required>
+
+        <label>NIM:</label>
+        <input type="text" name="nim" value="{{ data[2] }}" required>
+
+        <label>Jurusan:</label>
+        <input type="text" name="jurusan" value="{{ data[3] }}" required>
+
+        <button type="submit">Update</button>
+        <a href="{{ url_for('index') }}">Kembali</a>
+    </form>
+</body>
+</html>
